@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://6b2u6gyuy00g"]
+
+[ext_resource type="Script" uid="uid://bihyvw54r4vc0" path="res://mouse_cursor.gd" id="2_2c62f"]
+[ext_resource type="Texture2D" uid="uid://dugh4f3dd3fks" path="res://art/water_can.png" id="2_d5x1h"]
+[ext_resource type="Texture2D" uid="uid://2olkkv6wjb38" path="res://art/background.png" id="2_gyfs4"]
+[ext_resource type="FontFile" uid="uid://cud3c43tuc61e" path="res://ARLRDBD.TTF" id="4_d5x1h"]
+[ext_resource type="Script" uid="uid://unu488urhl0r" path="res://rich_text_label.gd" id="5_8mm7a"]
+[ext_resource type="Script" uid="uid://3phmh7wrw77l" path="res://debug_button.gd" id="6_hq1ik"]
+
+[sub_resource type="Theme" id="Theme_8mm7a"]
+default_font = ExtResource("4_d5x1h")
+default_font_size = 27
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(577, 326)
+texture = ExtResource("2_gyfs4")
+
+[node name="WaterCanCursor" type="Sprite2D" parent="."]
+texture = ExtResource("2_d5x1h")
+script = ExtResource("2_2c62f")
+
+[node name="SpiderlingCounter" type="RichTextLabel" parent="."]
+offset_left = 862.0
+offset_top = 324.0
+offset_right = 1091.0
+offset_bottom = 409.0
+theme = SubResource("Theme_8mm7a")
+text = "x1"
+fit_content = true
+script = ExtResource("5_8mm7a")
+
+[node name="DebugButton" type="Button" parent="."]
+offset_left = 895.0
+offset_top = 165.0
+offset_right = 1060.0
+offset_bottom = 214.0
+script = ExtResource("6_hq1ik")
