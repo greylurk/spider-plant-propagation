@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://c81maglfjuuel"]
+
+[ext_resource type="Theme" uid="uid://b7d0uiupcqhal" path="res://default_font.tres" id="1_b2188"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TotalSpiderCount" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_b2188")
+text = "Plants: ${totalPlants}"
+
+[node name="Money" type="RichTextLabel" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_b2188")
+text = "Money: ${money}"

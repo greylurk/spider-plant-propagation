@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b7d0uiupcqhal"]
+
+[ext_resource type="FontFile" uid="uid://cud3c43tuc61e" path="res://ARLRDBD.TTF" id="1_gp0bv"]
+
+[resource]
+default_font = ExtResource("1_gp0bv")
+default_font_size = 18
