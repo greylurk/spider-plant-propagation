@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://6b2u6gyuy00g"]
+[gd_scene load_steps=20 format=3 uid="uid://6b2u6gyuy00g"]
 
 [ext_resource type="Script" uid="uid://bynsb2rgh83r2" path="res://main_scene.gd" id="1_wr18j"]
 [ext_resource type="Script" uid="uid://bihyvw54r4vc0" path="res://mouse_cursor.gd" id="2_2c62f"]
@@ -9,9 +9,14 @@
 [ext_resource type="Script" uid="uid://cydsiw4bevaao" path="res://spider_plant_counter.gd" id="6_nfk4m"]
 [ext_resource type="Script" uid="uid://l1n6nhe7rp1y" path="res://mother_plant_counter.gd" id="7_66tet"]
 [ext_resource type="Theme" uid="uid://b7d0uiupcqhal" path="res://default_font.tres" id="7_671wp"]
+[ext_resource type="Script" uid="uid://bgb3c8gb4fpq1" path="res://money_label.gd" id="7_u0ygc"]
 [ext_resource type="Texture2D" uid="uid://c87yqkbh67br4" path="res://art/FERTILIZER.png" id="8_7ycvg"]
 [ext_resource type="PackedScene" uid="uid://c81maglfjuuel" path="res://menu_bar.tscn" id="8_66tet"]
 [ext_resource type="Script" uid="uid://d2goyoe1hd7vv" path="res://debug.gd" id="8_mo76n"]
+[ext_resource type="Texture2D" uid="uid://cy77wt73pvpll" path="res://art/button_trade1.png" id="9_42l1d"]
+[ext_resource type="Texture2D" uid="uid://vydq6gjlrkfn" path="res://art/button_trade2.png" id="10_2jcla"]
+[ext_resource type="Script" uid="uid://cgrisyskha6a6" path="res://trade1.gd" id="11_7th4q"]
+[ext_resource type="Script" uid="uid://c48wrid6v6dwp" path="res://trade2.gd" id="11_m35m6"]
 [ext_resource type="Script" uid="uid://npo1tf5vh8c7" path="res://spiderling_clickbox.gd" id="13_mo76n"]
 
 [sub_resource type="Theme" id="Theme_8mm7a"]
@@ -58,6 +63,14 @@ fit_content = true
 script = ExtResource("7_66tet")
 metadata/_edit_use_anchors_ = true
 
+[node name="MoneyLabel" type="RichTextLabel" parent="Background"]
+offset_left = 463.0
+offset_top = -62.0
+offset_right = 503.0
+offset_bottom = -22.0
+text = "0"
+script = ExtResource("7_u0ygc")
+
 [node name="debug" type="RichTextLabel" parent="Background"]
 offset_left = -196.0
 offset_top = 179.0
@@ -66,12 +79,34 @@ offset_bottom = 219.0
 theme = ExtResource("7_671wp")
 script = ExtResource("8_mo76n")
 
+[node name="Trade1" type="Button" parent="Background"]
+offset_left = 457.0
+offset_top = -244.0
+offset_right = 576.0
+offset_bottom = -201.0
+icon = ExtResource("9_42l1d")
+script = ExtResource("11_7th4q")
+
+[node name="Trade2" type="Button" parent="Background"]
+offset_left = 455.0
+offset_top = -195.0
+offset_right = 574.0
+offset_bottom = -152.0
+icon = ExtResource("10_2jcla")
+script = ExtResource("11_m35m6")
+
 [node name="SpiderlingClickbox" type="Button" parent="Background"]
-visible = false
-offset_left = 341.0
-offset_top = -92.0
-offset_right = 463.0
-offset_bottom = 6.0
+offset_left = 335.0
+offset_top = -89.0
+offset_right = 457.0
+offset_bottom = 9.0
+script = ExtResource("13_mo76n")
+
+[node name="SpiderPlantClickbox" type="Button" parent="Background"]
+offset_left = 335.0
+offset_top = -89.0
+offset_right = 457.0
+offset_bottom = 9.0
 script = ExtResource("13_mo76n")
 
 [node name="FertilizerCursor" type="Sprite2D" parent="."]

@@ -1,4 +1,4 @@
 extends Button
 
-func _on_button_pressed():
-	print("Button Pressed")
+func _pressed():
+	GameState.fertilizeSpiderling()

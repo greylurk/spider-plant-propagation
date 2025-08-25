@@ -27,7 +27,7 @@ func _process(delta):
 func updateFertilizerCursor(fertilizerCount: int):
 	if( fertilizerCount == 0 ):
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		self.texture = null
+		self.hide()
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-		self.texture = default_texture
+		self.show()
