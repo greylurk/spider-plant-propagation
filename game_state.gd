@@ -3,15 +3,16 @@ extends Node
 var spiderlingCount : int = 1;
 var spiderPlantCount : int = 0;
 var motherPlantCount : int = 0;
-var fertilizerCount: int = 0;
+var fertilizerCount: int = 100;
 var money : int = 0;
+var totalPlants : int = 1;
 
 signal spiderlingsUpdate( spiderling_count:int )
 signal motherPlantUpdate( mother_plant_count:int )
 signal spiderPlantUpdate( spider_plant_count:int )
-signal debug(update:String)
 signal fertilize(fertilizerCount:int)
 signal moneyUpdate(money:int)
+signal totalUpdate
 
 
 func GrowSpiderling(): 
@@ -27,29 +28,32 @@ func GrowSpiderPlant():
 	motherPlantUpdate.emit(motherPlantCount);
 
 func harvestFromMother():
-	motherPlantCount -=1;
-	spiderPlantCount +=1;
-	spiderlingCount += 3;
-	spiderlingsUpdate.emit(spiderlingCount);
-	spiderPlantUpdate.emit(spiderPlantCount);
-	motherPlantUpdate.emit(motherPlantCount);
+	if(motherPlantCount > 0):
+		motherPlantCount -=1;
+		spiderlingCount += 3;
+		totalPlants += 2;
+		spiderlingsUpdate.emit(spiderlingCount);
+		motherPlantUpdate.emit(motherPlantCount);
+		totalUpdate.emit(totalPlants);
 
 func fertilizeSpiderling():
-	if( fertilizerCount > 0 ):
+	if( fertilizerCount > 0 and spiderlingCount > 0):
 		fertilizerCount -= 1
 		GrowSpiderling()
 		fertilize.emit(fertilizerCount)
 	
 func fertilizeSpiderPlant():
-	if(fertilizerCount > 0):
+	if(fertilizerCount > 0 and spiderPlantCount > 0):
 		fertilizerCount -= 1
 		GrowSpiderPlant()
 		fertilize.emit(fertilizerCount)
 
 func Trade1():
-	if(spiderlingCount > 0):
+	if(spiderlingCount > 1):
 		spiderlingCount -= 1
+		totalPlants -=1
 		spiderlingsUpdate.emit(spiderlingCount)
+		totalUpdate.emit(totalPlants)
 		money += 5
 		moneyUpdate.emit(money)
 		

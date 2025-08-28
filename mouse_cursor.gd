@@ -7,7 +7,6 @@ extends Sprite2D
 
 func _ready():
 	# Hide the operating system's default mouse cursor.
-	GameState.fertilize.connect(updateFertilizerCursor)
 	updateFertilizerCursor(0)
 	
 	self.scale = Vector2(2, 2)
@@ -22,7 +21,17 @@ func _process(delta):
 		self.texture = clicked_texture
 	else:
 		self.texture = default_texture
-		
+	
+	hide_fertilizer_when_offscreen()
+	
+func hide_fertilizer_when_offscreen():
+	var mouse_x = get_global_mouse_position() [0]
+	if (mouse_x >= 1025):
+		self.hide()
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		updateFertilizerCursor(GameState.fertilizerCount)
+	
 
 func updateFertilizerCursor(fertilizerCount: int):
 	if( fertilizerCount == 0 ):

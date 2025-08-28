@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://6b2u6gyuy00g"]
+[gd_scene load_steps=22 format=3 uid="uid://6b2u6gyuy00g"]
 
 [ext_resource type="Script" uid="uid://bynsb2rgh83r2" path="res://main_scene.gd" id="1_wr18j"]
 [ext_resource type="Script" uid="uid://bihyvw54r4vc0" path="res://mouse_cursor.gd" id="2_2c62f"]
@@ -10,14 +10,16 @@
 [ext_resource type="Script" uid="uid://l1n6nhe7rp1y" path="res://mother_plant_counter.gd" id="7_66tet"]
 [ext_resource type="Theme" uid="uid://b7d0uiupcqhal" path="res://default_font.tres" id="7_671wp"]
 [ext_resource type="Script" uid="uid://bgb3c8gb4fpq1" path="res://money_label.gd" id="7_u0ygc"]
+[ext_resource type="Script" uid="uid://bxr671lpnxuob" path="res://fertilizer_label.gd" id="8_6jybn"]
 [ext_resource type="Texture2D" uid="uid://c87yqkbh67br4" path="res://art/FERTILIZER.png" id="8_7ycvg"]
-[ext_resource type="PackedScene" uid="uid://c81maglfjuuel" path="res://menu_bar.tscn" id="8_66tet"]
-[ext_resource type="Script" uid="uid://d2goyoe1hd7vv" path="res://debug.gd" id="8_mo76n"]
 [ext_resource type="Texture2D" uid="uid://cy77wt73pvpll" path="res://art/button_trade1.png" id="9_42l1d"]
 [ext_resource type="Texture2D" uid="uid://vydq6gjlrkfn" path="res://art/button_trade2.png" id="10_2jcla"]
 [ext_resource type="Script" uid="uid://cgrisyskha6a6" path="res://trade1.gd" id="11_7th4q"]
 [ext_resource type="Script" uid="uid://c48wrid6v6dwp" path="res://trade2.gd" id="11_m35m6"]
 [ext_resource type="Script" uid="uid://npo1tf5vh8c7" path="res://spiderling_clickbox.gd" id="13_mo76n"]
+[ext_resource type="Script" uid="uid://dnv1b1njhd587" path="res://spider_plant_clickbox.gd" id="16_ak604"]
+[ext_resource type="Script" uid="uid://csabh5m4nifw8" path="res://mother_plant_clickbox.gd" id="17_vimvf"]
+[ext_resource type="Script" uid="uid://bwla782vl7fya" path="res://total_label.gd" id="20_84odl"]
 
 [sub_resource type="Theme" id="Theme_8mm7a"]
 default_font = ExtResource("4_d5x1h")
@@ -31,12 +33,15 @@ position = Vector2(579, 324)
 texture = ExtResource("2_gyfs4")
 
 [node name="SpiderlingCounter" type="RichTextLabel" parent="Background"]
-offset_left = 285.0
-offset_top = -2.0
-offset_right = 514.0
-offset_bottom = 83.0
+anchors_preset = -1
+anchor_left = -0.0355903
+anchor_right = -0.0355903
+offset_left = 260.0
+offset_top = 1.0
+offset_right = 489.0
+offset_bottom = 86.0
 theme = SubResource("Theme_8mm7a")
-text = "x1"
+text = "Spiderlings: 1"
 fit_content = true
 script = ExtResource("5_8mm7a")
 metadata/_edit_use_anchors_ = true
@@ -71,19 +76,20 @@ offset_bottom = -22.0
 text = "0"
 script = ExtResource("7_u0ygc")
 
-[node name="debug" type="RichTextLabel" parent="Background"]
-offset_left = -196.0
-offset_top = 179.0
-offset_right = 137.0
-offset_bottom = 219.0
-theme = ExtResource("7_671wp")
-script = ExtResource("8_mo76n")
+[node name="FertilizerLabel" type="RichTextLabel" parent="Background"]
+offset_left = 454.0
+offset_top = 21.0
+offset_right = 494.0
+offset_bottom = 61.0
+text = "0"
+script = ExtResource("8_6jybn")
 
 [node name="Trade1" type="Button" parent="Background"]
 offset_left = 457.0
 offset_top = -244.0
 offset_right = 576.0
 offset_bottom = -201.0
+tooltip_text = "1 Spiderling → $5"
 icon = ExtResource("9_42l1d")
 script = ExtResource("11_7th4q")
 
@@ -92,6 +98,7 @@ offset_left = 455.0
 offset_top = -195.0
 offset_right = 574.0
 offset_bottom = -152.0
+tooltip_text = "$10 → 1 Fertilizer"
 icon = ExtResource("10_2jcla")
 script = ExtResource("11_m35m6")
 
@@ -103,11 +110,18 @@ offset_bottom = 9.0
 script = ExtResource("13_mo76n")
 
 [node name="SpiderPlantClickbox" type="Button" parent="Background"]
-offset_left = 335.0
-offset_top = -89.0
-offset_right = 457.0
-offset_bottom = 9.0
-script = ExtResource("13_mo76n")
+offset_left = -195.0
+offset_top = -265.0
+offset_right = 196.0
+offset_bottom = 12.0
+script = ExtResource("16_ak604")
+
+[node name="MotherPlantClickbox" type="Button" parent="Background"]
+offset_left = -549.0
+offset_top = -306.0
+offset_right = -224.0
+offset_bottom = 18.0
+script = ExtResource("17_vimvf")
 
 [node name="FertilizerCursor" type="Sprite2D" parent="."]
 position = Vector2(-101, 91)
@@ -116,4 +130,11 @@ script = ExtResource("2_2c62f")
 default_texture = ExtResource("6_66tet")
 clicked_texture = ExtResource("8_7ycvg")
 
-[node name="MenuBar" parent="." instance=ExtResource("8_66tet")]
+[node name="TotalPlantsLabel" type="RichTextLabel" parent="."]
+offset_left = 1037.0
+offset_top = 463.0
+offset_right = 1141.0
+offset_bottom = 626.0
+theme = ExtResource("7_671wp")
+text = "1"
+script = ExtResource("20_84odl")
